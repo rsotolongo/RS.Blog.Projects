@@ -1,0 +1,17 @@
+{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "OpenAPI/CoreAPI.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "{controller}Client",
+      "namespace": "CoreAPI",
+      "useBaseUrl": false,
+      "jsonLibrary": "NewtonsoftJson",
+      "output": "obj/NSwag/CoreAPIClient.cs"
+    }
+  }
+}

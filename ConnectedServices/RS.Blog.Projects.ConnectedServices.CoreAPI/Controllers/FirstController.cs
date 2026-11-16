@@ -1,22 +1,30 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Diagnostics;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace RS.Blog.Projects.ConnectedServices.CoreAPI.Controllers
-{
-    public class FirstController : ControllerBase
-    {
-        [HttpGet, Route("api/first/number")]
-        [SwaggerOperation(OperationId = "First_NumberMethod")]
-        public int NumberMethod()
-        {
-            return 211;
-        }
+namespace RS.Blog.Projects.ConnectedServices.CoreAPI.Controllers;
 
-        [HttpGet, Route("api/first/string")]
-        [SwaggerOperation(OperationId = "First_StringMethod")]
-        public string StringMethod()
-        {
-            return "Framework: Core, Controller: First, Method: String";
-        }
+[AllowAnonymous]
+[DebuggerDisplay("{GetType().Name,nq}")]
+[Route("api/first")]
+[Produces("application/json")]
+public class FirstController : ControllerBase
+{
+    private const int _number = 211;
+    private const string _text = "Framework: Core, Controller: First, Method: String";
+
+    [HttpGet("number")]
+    [SwaggerOperation(OperationId = "First_NumberMethod")]
+    public int NumberMethod()
+    {
+        return _number;
+    }
+
+    [HttpGet("string")]
+    [SwaggerOperation(OperationId = "First_StringMethod")]
+    public string StringMethod()
+    {
+        return _text;
     }
 }

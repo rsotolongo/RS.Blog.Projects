@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="certificate.pfx" />
+    <File Path="SignAssemblies.cmd" />
+    <File Path="SignAssemblies.targets" />
+  </Folder>
+  <Project Path="RS.Blog.Projects.SigningAssemblies.CoreAPI/RS.Blog.Projects.SigningAssemblies.CoreAPI.csproj" />
+  <Project Path="RS.Blog.Projects.SigningAssemblies.FullAPI/RS.Blog.Projects.SigningAssemblies.FullAPI.csproj" Id="23336fe0-c16b-4bc1-ba60-3f6f2e96c5ba" />
+</Solution>

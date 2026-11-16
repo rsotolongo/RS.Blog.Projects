@@ -1,30 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Diagnostics;
 using System.Web.Mvc;
 
-namespace WebApplication1.Controllers
+namespace WebApplication1.Controllers;
+
+[AllowAnonymous]
+[DebuggerDisplay("{GetType().Name,nq}")]
+public sealed class HomeController : Controller
 {
-    public class HomeController : Controller
+    [HttpGet]
+    public ActionResult Index()
     {
-        public ActionResult Index()
-        {
-            return View();
-        }
+        return View();
+    }
 
-        public ActionResult About()
-        {
-            ViewBag.Message = "Your application description page.";
+    [HttpGet]
+    public ActionResult About()
+    {
+        ViewBag.Message = "Your application description page.";
 
-            return View();
-        }
+        return View();
+    }
 
-        public ActionResult Contact()
-        {
-            ViewBag.Message = "Your contact page.";
+    [HttpGet]
+    public ActionResult Contact()
+    {
+        ViewBag.Message = "Your contact page.";
 
-            return View();
-        }
+        return View();
     }
 }

@@ -1,85 +1,76 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Threading.Tasks;
 
-namespace RS.Blog.Projects.AsyncCommands.WPF
+namespace RS.Blog.Projects.AsyncCommands.WPF;
+
+internal sealed class MainWindowViewModel : INotifyPropertyChanged
 {
-    public class MainWindowViewModel : INotifyPropertyChanged
+    internal MainWindowViewModel()
     {
-        public MainWindowViewModel()
+        ParameterizedReturnCommand = new ParameterizedReturnAsyncCommand<string, string>(ParameterizedReturnMethodAsync, OddLength);
+        ParameterizedVoidCommand = new ParameterizedVoidAsyncCommand<string>(ParameterizedVoidMethodAsync, OddLength);
+        ParameterlessReturnCommand = new ParameterlessParameterizedAsyncCommand<string>(ParameterlessReturnMethodAsync, static () => OddLength("OddString"));
+        ParameterlessVoidCommand = new ParameterlessVoidAsyncCommand(ParameterlessVoidMethodAsync, static () => OddLength("OddString"));
+        Text = nameof(Text);
+    }
+
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    public string Text
+    {
+        get;
+        set
         {
-            ParameterizedReturnCommand = new ParameterizedReturnAsyncCommand<string, string>(ParameterizedReturnMethod, parameter => OddLength(parameter));
-            //// ParameterizedReturnCommand = new ParameterizedReturnAsyncCommand<string, string>(ParameterlessReturnMethod, parameter => OddLength(parameter));
-            //// ParameterizedReturnCommand = new ParameterizedReturnAsyncCommand<string, string>(ParameterlessReturnMethod, () => OddLength("OddString"));
-            ParameterizedVoidCommand = new ParameterizedVoidAsyncCommand<string>(ParameterizedVoidMethod, parameter => OddLength(parameter));
-            //// ParameterizedVoidCommand = new ParameterizedVoidAsyncCommand<string>(ParameterlessVoidMethod, parameter => OddLength(parameter));
-            //// ParameterizedVoidCommand = new ParameterizedVoidAsyncCommand<string>(ParameterlessVoidMethod, () => OddLength("OddString"));
-            ParameterlessReturnCommand = new ParameterlessParameterizedAsyncCommand<string>(ParameterlessReturnMethod, () => OddLength("OddString"));
-            ParameterlessVoidCommand = new ParameterlessVoidAsyncCommand(ParameterlessVoidMethod, () => OddLength("OddString"));
-            Text = nameof(Text);
+            field = value;
+            OnPropertyChanged();
         }
+    }
 
-        public string Text
-        {
-            get => text;
-            set
-            {
-                text = value;
-                OnPropertyChanged();
-            }
-        }
+    public IParameterizedReturnAsyncCommand<string, string> ParameterizedReturnCommand { get; set; }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+    public IParameterizedVoidAsyncCommand<string> ParameterizedVoidCommand { get; set; }
 
-        public IParameterizedReturnAsyncCommand<string, string> ParameterizedReturnCommand { get; set; }
+    public IParameterlessParameterizedAsyncCommand<string> ParameterlessReturnCommand { get; set; }
 
-        public IParameterizedVoidAsyncCommand<string> ParameterizedVoidCommand { get; set; }
+    public IParameterlessVoidAsyncCommand ParameterlessVoidCommand { get; set; }
 
-        public IParameterlessParameterizedAsyncCommand<string> ParameterlessReturnCommand { get; set; }
+    private static bool OddLength(string value)
+    {
+        return !string.IsNullOrWhiteSpace(value) && value.Length % 2 is not 0;
+    }
 
-        public IParameterlessVoidAsyncCommand ParameterlessVoidCommand { get; set; }
+    private async Task<string> ChangeTextAsync(string memberName)
+    {
+        await Task.Run(() => Text = memberName, CancellationToken.None);
+        return memberName;
+    }
 
-        private string text;
+    private async Task<string> ParameterizedReturnMethodAsync(string text)
+    {
+        await ChangeTextAsync(nameof(ParameterizedReturnMethodAsync));
+        return nameof(ParameterizedReturnMethodAsync);
+    }
 
-        private async Task<string> ChangeText([CallerMemberName] string memberName = null)
-        {
-            string result = string.Empty;
-            await Task.Run(() =>
-            {
-                result = memberName;
-                Text = memberName;
-            });
-            return result;
-        }
+    private async Task ParameterizedVoidMethodAsync(string text)
+    {
+        _ = await ChangeTextAsync(nameof(ParameterizedVoidMethodAsync));
+    }
 
-        private async Task<string> ParameterizedReturnMethod(string text)
-        {
-            return await ChangeText();
-        }
+    private async Task<string> ParameterlessReturnMethodAsync()
+    {
+        await ChangeTextAsync(nameof(ParameterlessReturnMethodAsync));
+        return nameof(ParameterlessReturnMethodAsync);
+    }
 
-        private async Task ParameterizedVoidMethod(string text)
-        {
-            await ChangeText();
-        }
+    private async Task ParameterlessVoidMethodAsync()
+    {
+        _ = await ChangeTextAsync(nameof(ParameterlessVoidMethodAsync));
+    }
 
-        private async Task<string> ParameterlessReturnMethod()
-        {
-            return await ChangeText();
-        }
-
-        private async Task ParameterlessVoidMethod()
-        {
-            await ChangeText();
-        }
-
-        private bool OddLength(string value)
-        {
-            return !string.IsNullOrWhiteSpace(value) && (value.Length % 2 != 0);
-        }
-
-        private void OnPropertyChanged([CallerMemberName] string name = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
+    private void OnPropertyChanged([CallerMemberName] string name = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 }

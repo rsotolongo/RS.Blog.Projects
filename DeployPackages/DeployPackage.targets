@@ -14,6 +14,7 @@
   </Target>
   <Target Name="DeployPackage" Condition="$(DeployPackage) OR $(DeployPackages)" DependsOnTargets="DownloadNuget">
     <Message Importance="high" Text="Deploying package..." />
+    <MakeDir Directories="$(NuGetSource)" />
     <Exec Command="&quot;$(NuGetPath)nuget.exe&quot; push &quot;$(ProjectDir)bin\$(Configuration)\$(PackageIdentifier).$(PackageVersion).nupkg&quot; -Source $(NuGetSource) -ApiKey $(ApiKey)" />
     <Message Importance="high" Text="Package deployed..." />
   </Target>

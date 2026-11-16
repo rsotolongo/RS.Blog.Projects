@@ -1,13 +1,16 @@
-﻿using System.Web.Http;
+﻿using System.Diagnostics;
+using System.Web.Http;
 
-namespace RS.Blog.Projects.SigningAssemblies.FullAPI.Controllers
+namespace RS.Blog.Projects.SigningAssemblies.FullAPI.Controllers;
+
+[DebuggerDisplay("{GetType().Name,nq}")]
+[RoutePrefix("api/demo")]
+public class DemoController : ApiController
 {
-    public class FirstController : ApiController
+    [HttpGet]
+    [Route("string")]
+    public string StringMethod()
     {
-        [HttpGet, Route("api/demo/string")]
-        public string StringMethod()
-        {
-            return nameof(this.StringMethod);
-        }
+        return nameof(StringMethod);
     }
 }

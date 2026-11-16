@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RS.Blog.Projects.ConnectedServices.Client/RS.Blog.Projects.ConnectedServices.Client.csproj" />
+  <Project Path="RS.Blog.Projects.ConnectedServices.CoreAPI/RS.Blog.Projects.ConnectedServices.CoreAPI.csproj" />
+  <Project Path="RS.Blog.Projects.ConnectedServices.FullAPI/RS.Blog.Projects.ConnectedServices.FullAPI.csproj" Id="23336fe0-c16b-4bc1-ba60-3f6f2e96c5ba" />
+</Solution>

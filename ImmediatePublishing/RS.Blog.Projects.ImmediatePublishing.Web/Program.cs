@@ -1,22 +1,11 @@
+using System.Threading;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Hosting;
+using RS.Blog.Projects.ImmediatePublishing.Web;
 
-namespace RS.Blog.Projects.ImmediatePublishing.Web
-{
-    public class Program
-    {
-        public static void Main(string[] args)
-        {
-            CreateHostBuilder(args).Build().Run();
-        }
+await Host.CreateDefaultBuilder(args)
+    .ConfigureWebHostDefaults(static webBuilder => webBuilder.UseStartup<Startup>())
+    .Build()
+    .RunAsync(CancellationToken.None);
 
-        public static IHostBuilder CreateHostBuilder(string[] args)
-        {
-            return Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-        }
-    }
-}
+return 0;

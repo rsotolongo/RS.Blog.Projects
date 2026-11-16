@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="DeployPackage.targets" />
+  </Folder>
+  <Project Path="RS.Blog.Projects.DeployPackages.DemoPackage/RS.Blog.Projects.DeployPackages.DemoPackage.csproj" />
+</Solution>

@@ -1,0 +1,18 @@
+{
+  "runtime": "Net100",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "OpenAPI/FullAPI.json"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "{controller}Client",
+      "namespace": "FullAPI",
+      "generateExceptionClasses": false,
+      "exceptionClass": "CoreAPI.ApiException",
+      "jsonLibrary": "NewtonsoftJson",
+      "output": "obj/NSwag/FullAPIClient.cs"
+    }
+  }
+}

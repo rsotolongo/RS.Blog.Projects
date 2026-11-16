@@ -1,24 +1,20 @@
 ﻿using System.Windows;
 
-namespace RS.Blog.Projects.AsyncCommands.WPF
+namespace RS.Blog.Projects.AsyncCommands.WPF;
+
+internal sealed partial class MainWindow : Window
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    internal MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-            ViewModel = new MainWindowViewModel();
-            DataContext = ViewModel;
-        }
+        InitializeComponent();
+        ViewModel = new MainWindowViewModel();
+        DataContext = ViewModel;
+    }
 
-        public MainWindowViewModel ViewModel { get; set; }
+    internal MainWindowViewModel ViewModel { get; set; }
 
-        private async void Button_Click(object sender, RoutedEventArgs e)
-        {
-            ViewModel.Text = await ViewModel.ParameterlessReturnCommand.ExecuteAsync();
-        }
+    private void Button_Click(object sender, RoutedEventArgs e)
+    {
+        ViewModel.ParameterlessReturnCommand.Execute(parameter: null);
     }
 }
