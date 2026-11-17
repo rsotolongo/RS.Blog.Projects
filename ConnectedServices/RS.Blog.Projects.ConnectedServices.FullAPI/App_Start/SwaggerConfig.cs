@@ -7,8 +7,14 @@ using WebActivatorEx;
 
 namespace RS.Blog.Projects.ConnectedServices.FullAPI;
 
+/// <summary>
+/// Configures the Swagger documentation endpoints.
+/// </summary>
 public static class SwaggerConfig
 {
+    /// <summary>
+    /// Registers the Swagger documentation endpoints.
+    /// </summary>
     public static void Register()
     {
         GlobalConfiguration.Configuration

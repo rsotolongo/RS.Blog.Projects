@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
@@ -28,7 +28,7 @@ internal class ParameterizedReturnAsyncCommand<TInput, TOutput> : AsyncCommand<T
 
     public async Task<TOutput> ExecuteAsync()
     {
-        TOutput result = await ExecuteAsync(default);
+        TOutput result = await ExecuteAsync(default).ConfigureAwait(true);
         RaiseCanExecuteChanged();
         return result;
     }
@@ -42,8 +42,8 @@ internal class ParameterizedReturnAsyncCommand<TInput, TOutput> : AsyncCommand<T
             {
                 IsExecuting = true;
                 result = Variant is 0
-                    ? await _executeMethodParameterized(parameter)
-                    : await _executeMethodParameterless();
+                    ? await _executeMethodParameterized(parameter).ConfigureAwait(true)
+                    : await _executeMethodParameterless().ConfigureAwait(true);
             }
             finally
             {
@@ -57,6 +57,6 @@ internal class ParameterizedReturnAsyncCommand<TInput, TOutput> : AsyncCommand<T
 
     protected override async Task RunAsync(TInput parameter)
     {
-        _ = await ExecuteAsync(parameter);
+        _ = await ExecuteAsync(parameter).ConfigureAwait(true);
     }
 }

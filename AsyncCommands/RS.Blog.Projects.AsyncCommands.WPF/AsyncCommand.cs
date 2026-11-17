@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
@@ -26,7 +26,7 @@ internal abstract class AsyncCommand<TInput> : GenericCommand<TInput>
     {
         try
         {
-            await RunAsync(parameter);
+            await RunAsync(parameter).ConfigureAwait(true);
         }
         catch (Exception exception)
         {

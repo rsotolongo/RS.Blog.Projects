@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;

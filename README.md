@@ -8,17 +8,17 @@ Each folder is a self-contained solution (`.slnx`) with its own `.editorconfig`.
 
 | Folder | Solution | Target | Demonstrates |
 | --- | --- | --- | --- |
-| `AsyncCommands` | `RS.Blog.Projects.AsyncCommands.WPF.slnx` | .NET 10 (`net10.0-windows`) | Async `ICommand` implementations in a WPF app |
-| `ConnectedServices` | `RS.Blog.Projects.ConnectedServices.slnx` | .NET 10 + .NET Framework 4.8 | OpenAPI connected services: NSwag-generated clients (`Client`) calling an ASP.NET Core API (`CoreAPI`) and an ASP.NET Web API (`FullAPI`) |
-| `DeployPackages` | `RS.Blog.Projects.DeployPackages.slnx` | .NET 10 | Packing a NuGet package and pushing it to a feed as part of the build |
-| `ImmediatePublishing` | `RS.Blog.Projects.ImmediatePublishing.slnx` | .NET 10 | ASP.NET Core web app (`RS.Blog.Projects.ImmediatePublishing.Web`) |
-| `SigningAssemblies` | `RS.Blog.Projects.SigningAssemblies.slnx` | .NET 10 + .NET Framework 4.8 | Signing assemblies on build and publish (`SignAssemblies.targets` / `SignAssemblies.cmd`) |
+| `AsyncCommands` | `RS.Blog.Projects.AsyncCommands.WPF.slnx` | .NET 11 (`net11.0-windows`) | Async `ICommand` implementations in a WPF app |
+| `ConnectedServices` | `RS.Blog.Projects.ConnectedServices.slnx` | .NET 11 + .NET Framework 4.8 | OpenAPI connected services: NSwag-generated clients (`Client`) calling an ASP.NET Core API (`CoreAPI`) and an ASP.NET Web API (`FullAPI`) |
+| `DeployPackages` | `RS.Blog.Projects.DeployPackages.slnx` | .NET 11 | Packing a NuGet package and pushing it to a feed as part of the build |
+| `ImmediatePublishing` | `RS.Blog.Projects.ImmediatePublishing.slnx` | .NET 11 | ASP.NET Core web app (`RS.Blog.Projects.ImmediatePublishing.Web`) |
+| `SigningAssemblies` | `RS.Blog.Projects.SigningAssemblies.slnx` | .NET 11 + .NET Framework 4.8 | Signing assemblies on build and publish (`SignAssemblies.targets` / `SignAssemblies.cmd`) |
 | `UsingOctopus` | `WebApplication1.slnx` | .NET Framework 4.8 | ASP.NET MVC app packaged with OctoPack for Octopus Deploy |
 
 ## Requirements
 
 - Windows
-- [.NET SDK 10](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET SDK 11](https://dotnet.microsoft.com/download/dotnet/11.0)
 - Visual Studio 2026 (or the MSBuild that ships with it) with the **ASP.NET and web development** workload, needed for the .NET Framework web projects
 - .NET Framework 4.8 targeting pack
 

@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
 

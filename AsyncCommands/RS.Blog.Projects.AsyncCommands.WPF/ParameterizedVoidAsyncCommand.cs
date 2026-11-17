@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
@@ -28,7 +28,7 @@ internal class ParameterizedVoidAsyncCommand<TInput> : AsyncCommand<TInput>, IPa
 
     public async Task ExecuteAsync()
     {
-        await ExecuteAsync(default);
+        await ExecuteAsync(default).ConfigureAwait(true);
         RaiseCanExecuteChanged();
     }
 
@@ -41,11 +41,11 @@ internal class ParameterizedVoidAsyncCommand<TInput> : AsyncCommand<TInput>, IPa
                 IsExecuting = true;
                 if (Variant is 0)
                 {
-                    await _executeMethodParameterized(parameter);
+                    await _executeMethodParameterized(parameter).ConfigureAwait(true);
                 }
                 else
                 {
-                    await _executeMethodParameterless();
+                    await _executeMethodParameterless().ConfigureAwait(true);
                 }
             }
             finally
@@ -59,7 +59,7 @@ internal class ParameterizedVoidAsyncCommand<TInput> : AsyncCommand<TInput>, IPa
 
     protected override async Task RunAsync(TInput parameter)
     {
-        await ExecuteAsync(parameter);
+        await ExecuteAsync(parameter).ConfigureAwait(true);
         RaiseCanExecuteChanged();
     }
 }

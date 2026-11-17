@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Input;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
@@ -62,14 +62,15 @@ internal abstract class GenericCommand<TInput> : IGenericCommand<TInput>
 
     internal bool CanExecute(TInput parameter)
     {
-        if (IsExecuting)
+        bool result = false;
+        if (!IsExecuting)
         {
-            return false;
+            result = Variant is 0
+                ? _canExecuteMethodParameterized?.Invoke(parameter) ?? true
+                : _canExecuteMethodParameterless?.Invoke() ?? true;
         }
 
-        return Variant is 0
-            ? _canExecuteMethodParameterized?.Invoke(parameter) ?? true
-            : _canExecuteMethodParameterless?.Invoke() ?? true;
+        return result;
     }
 
     internal void RaiseCanExecuteChanged()

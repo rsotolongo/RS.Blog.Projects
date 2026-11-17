@@ -1,18 +1,27 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Web.Mvc;
 
 namespace WebApplication1.Controllers;
 
+/// <summary>
+/// Sample Home API controller.
+/// </summary>
 [AllowAnonymous]
 [DebuggerDisplay("{GetType().Name,nq}")]
 public sealed class HomeController : Controller
 {
+    /// <summary>
+    /// Renders the home page.
+    /// </summary>
     [HttpGet]
     public ActionResult Index()
     {
         return View();
     }
 
+    /// <summary>
+    /// Renders the about page.
+    /// </summary>
     [HttpGet]
     public ActionResult About()
     {
@@ -21,6 +30,9 @@ public sealed class HomeController : Controller
         return View();
     }
 
+    /// <summary>
+    /// Renders the contact page.
+    /// </summary>
     [HttpGet]
     public ActionResult Contact()
     {

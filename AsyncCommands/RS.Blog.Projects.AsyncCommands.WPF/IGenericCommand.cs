@@ -1,4 +1,4 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
 
 namespace RS.Blog.Projects.AsyncCommands.WPF;
 
